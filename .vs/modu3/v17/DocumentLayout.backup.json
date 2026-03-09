@@ -3,12 +3,12 @@
   "WorkspaceRootPath": "D:\\Hell\\modu3\\modu3\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{445F0DDF-D0BD-41FB-80ED-50B6695618F8}|modu3.csproj|d:\\hell\\modu3\\modu3\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
-      "RelativeMoniker": "D:0:0:{445F0DDF-D0BD-41FB-80ED-50B6695618F8}|modu3.csproj|solutionrelative:mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{445F0DDF-D0BD-41FB-80ED-50B6695618F8}|modu3.csproj|d:\\hell\\modu3\\modu3\\mainwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{445F0DDF-D0BD-41FB-80ED-50B6695618F8}|modu3.csproj|solutionrelative:mainwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{445F0DDF-D0BD-41FB-80ED-50B6695618F8}|modu3.csproj|d:\\hell\\modu3\\modu3\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{445F0DDF-D0BD-41FB-80ED-50B6695618F8}|modu3.csproj|solutionrelative:mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{445F0DDF-D0BD-41FB-80ED-50B6695618F8}|modu3.csproj|d:\\hell\\modu3\\modu3\\app.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -22,7 +22,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 1,
+          "SelectedChildIndex": 2,
           "Children": [
             {
               "$type": "Document",
@@ -34,12 +34,11 @@
               "RelativeToolTip": "App.xaml.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAEAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-09T11:32:38.161Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-09T11:32:38.161Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 1,
               "Title": "MainWindow.xaml",
               "DocumentMoniker": "D:\\Hell\\modu3\\modu3\\MainWindow.xaml",
               "RelativeDocumentMoniker": "MainWindow.xaml",
@@ -51,13 +50,13 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 0,
               "Title": "MainWindow.xaml.cs",
               "DocumentMoniker": "D:\\Hell\\modu3\\modu3\\MainWindow.xaml.cs",
               "RelativeDocumentMoniker": "MainWindow.xaml.cs",
               "ToolTip": "D:\\Hell\\modu3\\modu3\\MainWindow.xaml.cs",
               "RelativeToolTip": "MainWindow.xaml.cs",
-              "ViewState": "AgIAAE4AAAAAAAAAAAAAAHIAAAAfAAAAAAAAAA==",
+              "ViewState": "AgIAAK8AAAAAAAAAAAAowNgAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-03-09T11:19:16.342Z",
               "EditorCaption": ""

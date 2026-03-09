@@ -18,3 +18,4 @@ D:\Hell\modu3\modu3\obj\Debug\net8.0-windows\refint\modu3.dll
 D:\Hell\modu3\modu3\obj\Debug\net8.0-windows\modu3.pdb
 D:\Hell\modu3\modu3\obj\Debug\net8.0-windows\modu3.genruntimeconfig.cache
 D:\Hell\modu3\modu3\obj\Debug\net8.0-windows\ref\modu3.dll
+D:\Hell\modu3\modu3\obj\Debug\net8.0-windows\modu3.sourcelink.json

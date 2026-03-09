@@ -13,56 +13,70 @@ namespace modu3
 {
     public partial class MainWindow : Window
     {
-        private ShapeFactory currentFactory;
-        private Brush currentBrush;
+        private IShapeFactory _factory;   // текущая фабрика
+        private Brush _brush;             // текущий цвет
 
         public MainWindow()
         {
             InitializeComponent();
+            // по умолчанию выбираем первый элемент
+            cbColors.SelectedIndex = 0;
         }
 
-        public abstract class Shape
+        #region Абстрактная фабрика
+
+        // Интерфейс фабрики, объявляющий методы создания всех трёх фигур
+        interface IShapeFactory
         {
-            public abstract void Draw(Canvas canvas, Brush brush, double x, double y);
+            IShape CreateCircle();
+            IShape CreateSquare();
+            IShape CreateTriangle();
         }
 
-        public class Circle : Shape
+        // Общий интерфейс для всех фигур
+        interface IShape
         {
-            public override void Draw(Canvas canvas, Brush brush, double x, double y)
+            void Draw(Canvas canvas, Brush brush, double x, double y);
+        }
+
+        // ----------------- Конкретные фигуры -----------------
+        class Circle : IShape
+        {
+            public void Draw(Canvas canvas, Brush brush, double x, double y)
             {
-                Ellipse ellipse = new Ellipse
+                var e = new Ellipse
                 {
                     Fill = brush,
                     Width = 100,
                     Height = 100
                 };
-                Canvas.SetLeft(ellipse, x);
-                Canvas.SetTop(ellipse, y);
-                canvas.Children.Add(ellipse);
+                Canvas.SetLeft(e, x);
+                Canvas.SetTop(e, y);
+                canvas.Children.Add(e);
             }
         }
 
-        public class Square : Shape
+        class Square : IShape
         {
-            public override void Draw(Canvas canvas, Brush brush, double x, double y)
+            public void Draw(Canvas canvas, Brush brush, double x, double y)
             {
-                Rectangle rect = new Rectangle
+                var r = new Rectangle
                 {
                     Fill = brush,
                     Width = 100,
                     Height = 100
                 };
-                Canvas.SetLeft(rect, x);
-                Canvas.SetTop(rect, y);
-                canvas.Children.Add(rect);
+                Canvas.SetLeft(r, x);
+                Canvas.SetTop(r, y);
+                canvas.Children.Add(r);
             }
         }
 
-        public class Triangle : Shape
+        class Triangle : IShape
         {
-            public override void Draw(Canvas canvas, Brush brush, double x, double y)
+            public void Draw(Canvas canvas, Brush brush, double x, double y)
             {
-                Polygon triangle = new Polygon
+                var t = new Polygon
                 {
                     Fill = brush,
                     Points = new PointCollection
@@ -72,82 +86,132 @@ namespace modu3
                         new Point(100 + x, 100 + y)
                     }
                 };
-                Canvas.SetLeft(triangle, x);
-                Canvas.SetTop(triangle, y);
-                canvas.Children.Add(triangle);
+                Canvas.SetLeft(t, x);
+                Canvas.SetTop(t, y);
+                canvas.Children.Add(t);
             }
         }
 
-        public abstract class ShapeFactory
+        // ----------------- Конкретные фабрики -----------------
+        class RedFactory : IShapeFactory
         {
-            public abstract Shape CreateCircle();
-            public abstract Shape CreateSquare();
-            public abstract Shape CreateTriangle();
+            public IShape CreateCircle() => new Circle();
+            public IShape CreateSquare() => new Square();
+            public IShape CreateTriangle() => new Triangle();
         }
 
-        public class RedShapeFactory : ShapeFactory
+        class BlueFactory : IShapeFactory
         {
-            public override Shape CreateCircle() => new Circle();
-            public override Shape CreateSquare() => new Square();
-            public override Shape CreateTriangle() => new Triangle();
+            public IShape CreateCircle() => new Circle();
+            public IShape CreateSquare() => new Square();
+            public IShape CreateTriangle() => new Triangle();
         }
 
+        class GreenFactory : IShapeFactory
+        {
+            public IShape CreateCircle() => new Circle();
+            public IShape CreateSquare() => new Square();
+            public IShape CreateTriangle() => new Triangle();
+        }
 
+        class LightThemeFactory : IShapeFactory
+        {
+            public IShape CreateCircle() => new Circle();
+            public IShape CreateSquare() => new Square();
+            public IShape CreateTriangle() => new Triangle();
+        }
+
+        class DarkThemeFactory : IShapeFactory
+        {
+            public IShape CreateCircle() => new Circle();
+            public IShape CreateSquare() => new Square();
+            public IShape CreateTriangle() => new Triangle();
+        }
+
+        class ColorfulThemeFactory : IShapeFactory
+        {
+            public IShape CreateCircle() => new Circle();
+            public IShape CreateSquare() => new Square();
+            public IShape CreateTriangle() => new Triangle();
+        }
+
+        #endregion
+
+        // -----------------------------------------------------------------
+        // Обработчик изменения выбранного цвета
         private void OnColorChanged(object sender, SelectionChangedEventArgs e)
         {
-            string selectedColor = (e.AddedItems[0] as ComboBoxItem)?.Content.ToString();
-            canvas.Children.Clear();
-
-            switch (selectedColor)
+            if (cbColors.SelectedItem is ComboBoxItem item && item.Content is string name)
             {
-                case "Красный":
-                    currentFactory = new RedShapeFactory();
-                    currentBrush = Brushes.Red;
-                    break;
-                case "Синий":
-                    currentFactory = new RedShapeFactory();
-                    currentBrush = Brushes.Blue;
-                    break;
-                case "Багряный":
-                    currentFactory = new RedShapeFactory();
-                    currentBrush = Brushes.Crimson;
-                    break;
-                case "Пурпурный":
-                    currentFactory = new RedShapeFactory();
-                    currentBrush = Brushes.Magenta;
-                    break;
-                   
-                // добавьте остальные цвета по необходимости
-                default:
-                    currentFactory = null;
-                    currentBrush = Brushes.Black;
-                    break;
-            }
+                // 1️⃣ Выбираем нужную фабрику и кисть
+                switch (name)
+                {
+                    case "Красный":
+                        _factory = new RedFactory();
+                        _brush = Brushes.Red;
+                        break;
+                    case "Синий":
+                        _factory = new BlueFactory();
+                        _brush = Brushes.Blue;
+                        break;
+                    case "Зелёный":
+                        _factory = new GreenFactory();
+                        _brush = Brushes.Green;
+                        break;
+                    case "Light Theme":
+                        _factory = new LightThemeFactory();
+                        _brush = Brushes.LightGray;
+                        break;
+                    case "Dark Theme":
+                        _factory = new DarkThemeFactory();
+                        _brush = Brushes.DarkSlateGray;
+                        break;
+                    case "Colorful Theme":
+                        _factory = new ColorfulThemeFactory();
+                        // пример «цветного» градиентного кисти
+                        _brush = new LinearGradientBrush(
+                                    new GradientStopCollection
+                                    {
+                                        new GradientStop(Colors.Red,   0.0),
+                                        new GradientStop(Colors.Yellow,0.33),
+                                        new GradientStop(Colors.Lime,  0.66),
+                                        new GradientStop(Colors.Cyan,  1.0)
+                                    },
+                                    45);
+                        break;
+                    default:
+                        _factory = null;
+                        _brush = Brushes.Black;
+                        break;
+                }
 
-            DrawShapes();
+                // 2️⃣ Очищаем холст и рисуем новые фигуры
+                RedrawAll();
+            }
         }
 
-        private void DrawShapes()
+        // -----------------------------------------------------------------
+        private void RedrawAll()
         {
-            if (currentFactory == null) return;
+            canvas.Children.Clear();
+            if (_factory == null) return;
 
-            // Распределяем фигуры по разным позициям, чтобы не налипали
-            double startX = 10;
-            double startY = 10;
-            double offsetX = 120; // расстояние между фигурами по горизонтали
-            double offsetY = 0;   // по вертикали (можно изменить)
+            // Позиции, чтобы фигуры не перекрывались
+            double startX = 20;
+            double startY = 20;
+            double stepX = 130; // расстояние по горизонтали
 
-            // Рисуем фигуру 1
-            var circle = currentFactory.CreateCircle();
-            circle.Draw(canvas, currentBrush, startX, startY);
+            // Круг
+            var circle = _factory.CreateCircle();
+            circle.Draw(canvas, _brush, startX, startY);
 
-            // Рисуем фигуру 2
-            var square = currentFactory.CreateSquare();
-            square.Draw(canvas, currentBrush, startX + offsetX, startY);
+            // Квадрат
+            var square = _factory.CreateSquare();
+            square.Draw(canvas, _brush, startX + stepX, startY);
 
-            // Рисуем фигуру 3
-            var triangle = currentFactory.CreateTriangle();
-            triangle.Draw(canvas, currentBrush, startX + 2 * offsetX-130, startY);
+            // Треугольник
+            var triangle = _factory.CreateTriangle();
+            triangle.Draw(canvas, _brush, startX + 2 * stepX, startY);
         }
     }
 }

@@ -6,16 +6,23 @@
         xmlns:local="clr-namespace:modu3"
         mc:Ignorable="d"
         Title="MainWindow" Height="450" Width="800">
-    <Grid>
-        <!-- Компоненты интерфейса -->
-        <ComboBox x:Name="ColorComboBox" SelectionChanged="OnColorChanged" Margin="37,49,629,337">
-            <ComboBoxItem>Красный</ComboBoxItem>
-            <ComboBoxItem>Синий</ComboBoxItem>
-            <ComboBoxItem>Багряный</ComboBoxItem>
-            <ComboBoxItem>Пурпурный</ComboBoxItem>
-            <ComboBoxItem>Никакой</ComboBoxItem>
-            <!-- другие цвета -->
+    <DockPanel Margin="10">
+        <!-- Выпадающий список выбора цвета -->
+        <ComboBox x:Name="cbColors"
+                  DockPanel.Dock="Top"
+                  Margin="0,0,0,10"
+                  Width="150"
+                  SelectionChanged="OnColorChanged">
+            <ComboBoxItem Content="Красный" />
+            <ComboBoxItem Content="Синий" />
+            <ComboBoxItem Content="Зелёный" />
+            <ComboBoxItem Content="Light Theme" />
+            <ComboBoxItem Content="Dark Theme" />
+            <ComboBoxItem Content="Colorful Theme" />
         </ComboBox>
-        <Canvas x:Name="canvas" Width="400" Height="400" Background="LightGray"/>
-    </Grid>
+
+        <!-- Холст, где рисуем фигуры -->
+        <Canvas x:Name="canvas"
+                Background="White" />
+    </DockPanel>
 </Window>
